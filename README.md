@@ -1,11 +1,11 @@
 <div align="center">
   <h1>Echoo - Your Personal AI Writing Assistant</h1>
   <img src="assets/echoo-personal-ai.png" alt="Echoo - Your Personal AI Writing Assistant. Made for your Mac." width="100%" />
-  <p>Writing that fits you and the situation. Echoo draws on your background, screen context you share, and past conversations when Memory is on to refine your words where you already write. The fox briefly explains what changed and why.</p>
+  <p>A personal AI writing assistant that understands what you're working on. Your Background, Memory and ongoing learning, and the Screen Context help Echoo write for you, your audience, and the work in front of you.</p>
 
   <p>
     <a href="https://www.echoo.ai/"><img src="https://img.shields.io/badge/macOS-14+-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS 14+" /></a>
-    <a href="https://github.com/michael-elkabetz/echoo/releases"><img src="https://img.shields.io/badge/Version-2.0.1-success?style=for-the-badge" alt="Version 2.0.1" /></a>
+    <a href="https://github.com/michael-elkabetz/echoo/releases"><img src="https://img.shields.io/badge/Version-2.1.0-success?style=for-the-badge" alt="Version 2.1.0" /></a>
     <a href="https://www.echoo.ai/pricing"><img src="https://img.shields.io/badge/Try_it-10_free_credits-success?style=for-the-badge" alt="Try Echoo with 10 free credits" /></a>
   </p>
 
@@ -19,6 +19,7 @@
     <a href="#your-personal-ai-writing-assistant">Your assistant</a> &middot;
     <a href="#tools-bring-context-skills-put-it-to-work">Tools &amp; Skills</a> &middot;
     <a href="#meet-the-fox">Meet the fox</a> &middot;
+    <a href="#three-suggestions-one-keystroke">Suggestions</a> &middot;
     <a href="#empower-your-fox">Custom skills</a> &middot;
     <a href="#quick-start">Quick start</a> &middot;
     <a href="#core-workflows">See it in use</a>
@@ -29,17 +30,17 @@
 
 ## Your Personal AI Writing Assistant
 
-Your words carry your voice. Echoo helps you sharpen them in supported Mac text fields, using relevant context to choose the right tone, wording, spelling, and level of detail while preserving your meaning.
+Echoo is a personal AI writing assistant that understands what you're working on. Three core tools bring that understanding to your writing: Your Background, Memory and ongoing learning, and Screen Context. Skills apply the available context to the current task in supported Mac text fields. See [current product positioning](docs/PRODUCT_POSITIONING.md).
 
 ### Tools bring context. Skills put it to work.
 
-**Tools** help your assistant understand the person behind the text and the situation:
+**Three core tools** help your assistant understand the person behind the text and the work in front of you:
 
 | Tool | Context it brings |
 |------|-------------------|
 | **Your Background** | The role, audience, and writing preferences you supply in Personalization. |
 | **Screen Context** | A screenshot of the conversation, document, or app on screen, attached when you enable it for a skill. |
-| **Memory** | Earlier conversations within the same skill, helping preserve relevant terminology and preferences. Optional on Pro, Max, and Business; off by default. |
+| **Memory** | Ongoing learning from earlier exchanges within the same skill, helping preserve relevant terminology and preferences over time. Optional on Pro, Max, and Business; off by default. |
 
 **Skills** are what you ask Echoo to do: Rewrite, To English, Summarize, Translate, or your own saved instructions. Your assistant uses the relevant background and enabled tools to shape the finished text. In 2.0, the actions previously called commands are called **Skills**.
 
@@ -52,7 +53,7 @@ Write in your native language, polish a draft, or turn a long message into a cle
 1. **Choose your text and skill** - Select a draft and pick what you want to do.
 2. **Share useful context** - Supply your background, enable Screen Context, or turn on Memory on an eligible plan when it helps.
 3. **Run the skill** - Use its shortcut or the floating Rewrite button.
-4. **Review the result** - Your finished text appears inline or in a popup. The fox gives a short explanation of useful changes separately.
+4. **Review the result** - Inline skills suggest three versions: press `1`, `2` or `3` to use one. Other results appear in a popup. The fox gives a short explanation of useful changes separately.
 
 Built with Swift and SwiftUI for Mac.
 
@@ -71,6 +72,20 @@ The fox explains:
 > “nova flow” → “NovaFlow”, matching the project name on your screen.
 
 The same idea applies to a tone shaped by your background or wording informed by previous conversations when Memory is on. Explanations focus on the actual change and the context that helped. Fox explanations are on by default and can be turned off in Settings; when off, Echoo generates only the finished text.
+
+### Three suggestions, one keystroke
+
+<p align="center">
+  <img src="assets/echoo-suggestions.webp" alt="The Echoo fox suggesting three versions of a message, numbered 1 to 3" width="600" />
+</p>
+
+New in 2.1: run an inline skill such as **Rewrite** or **To English** and the fox suggests three versions of your text.
+
+- **Press `1`, `2` or `3`** - That version replaces your selection, right where you are writing.
+- **Press `Esc`** - Your text stays exactly as you wrote it.
+- **Built on your context** - Every version uses Your Background, plus Memory and Screen Context when you have enabled them for that skill. The three differ in wording, structure, or length.
+- **One run, one credit** - On managed plans, the three versions come from a single skill run.
+- **Your call** - Suggestions is on by default for inline skills. Open Skills, expand a skill, and turn Suggestions off to get a single result.
 
 ## Empower your fox
 
@@ -109,14 +124,14 @@ One credit is one successful managed skill. Failed skills and BYOK usage do not 
 - [Your Personal AI Writing Assistant](#your-personal-ai-writing-assistant)
 - [Tools and Skills](#tools-bring-context-skills-put-it-to-work)
 - [Meet the Fox](#meet-the-fox)
+  - [Three suggestions, one keystroke](#three-suggestions-one-keystroke)
 - [Empower Your Fox](#empower-your-fox)
 - [Two Ways to Use Echoo](#two-ways-to-use-echoo)
 - [Quick Start](#quick-start)
 - [Core Workflows](#core-workflows)
   - [Transform text inline](#transform-text-inline)
-  - [Dictate and post-process](#dictate-and-post-process)
   - [Run skills on files](#run-skills-on-files)
-  - [Skills adapt to text, screen, and voice](#skills-adapt-to-text-screen-and-voice)
+  - [Skills adapt to text and screen](#skills-adapt-to-text-and-screen)
 - [Bring Your Own Model](#bring-your-own-model)
 - [Default Shortcuts](#default-shortcuts)
 - [What's New](#whats-new)
@@ -139,7 +154,6 @@ One credit is one successful managed skill. Failed skills and BYOK usage do not 
 
 **Optional:**
 - **Local LLM** - Connect a locally running model and endpoint, such as Ollama. Text inference stays on your Mac when both run locally.
-- **Voice model** - Download Parakeet v3 (~650 MB) in Settings for on-device speech recognition.
 - **Marketplace** - Review and add community skills at [echoo.ai/marketplace](https://www.echoo.ai/marketplace).
 
 ### Permissions
@@ -147,7 +161,6 @@ One credit is one successful managed skill. Failed skills and BYOK usage do not 
 | Permission | Required | Purpose |
 |-----------|----------|---------|
 | **Accessibility** | Yes | Capture selected text and simulate keyboard shortcuts |
-| **Microphone** | Optional | Voice dictation and voice instruction skills |
 | **Screen Recording** | Optional | Screen context screenshots for AI processing |
 
 > *Requires macOS 14 (Sonoma) or later.*
@@ -158,37 +171,21 @@ One credit is one successful managed skill. Failed skills and BYOK usage do not 
 
 ### Transform text inline
 
-Select text in a supported field, run a skill by voice or shortcut, and review the result inline or in a popup. Fix grammar, proofread, rewrite in a different tone, translate, summarize, or run a custom prompt without breaking flow.
+Select text in a supported field, run a skill with its shortcut, and review the result inline or in a popup. Fix grammar, proofread, rewrite in a different tone, translate, summarize, or run a custom prompt without breaking flow.
 
-- **Rewrite** (`⌥R` or floating button) - Proofread, fix grammar, and polish. Replaces your selection inline.
-- **To English** (`⌥E`) - Turn your draft into natural English while preserving your meaning and voice. Replaces your selection inline.
+- **Rewrite** (`⌥R` or floating button) - Proofread, fix grammar, and polish. Suggests three versions; the one you pick replaces your selection inline.
+- **To English** (`⌥E`) - Turn your draft into natural English while preserving your meaning and voice. Suggests three versions; the one you pick replaces your selection inline.
 - **Summarize** (`⌥S`) - Key points and action items in a popup.
 - **Translate** (`⌥T`) - Translate into your chosen language in a popup while keeping your tone and style.
 - **Ask** (`⌥A`) - Ask questions about selected text. Answers in a popup.
 - **Prompt Craft** (`⌥P`) - Optimize any prompt using a multi-layer architecture.
 
-Available skills depend on your mode. Managed AI includes Rewrite, To English, Summarize, Translate, and custom text skills. Free Mode / BYOK also offers Ask, Prompt Craft, and voice workflows, with provider and model choices per skill.
+Available skills depend on your mode. Managed AI includes Rewrite, To English, Summarize, Translate, and custom text skills. Free Mode / BYOK also offers Ask and Prompt Craft, with provider and model choices per skill.
 
 <div align="center">
   <img src="assets/examples/text-rewrite.gif" alt="Text Rewrite Demo" width="600" />
   <br/><br/>
   <img src="assets/examples/text-summary.gif" alt="Text Summary Demo" width="600" />
-</div>
-
-### Dictate and post-process
-
-Speak the text you want to insert, then optionally run a skill before Echoo places the final result in your app. On-device transcription powered by NVIDIA Parakeet v3 - 25 languages, zero cloud dependency.
-
-- **Dictate** (`⌥V`) - Speak and text appears at your cursor. Push-to-talk or toggle mode.
-- **Post-processing** - Chain dictation into any skill (e.g., dictate then auto-translate to French).
-- **Voice Instruct** (`⌥I`) - Instead of dictating content, say what should happen: "Make this shorter" or "Translate this to Spanish."
-- **Read Aloud** (`⌥L`) - Select text and hear it spoken aloud. Auto-detects language. Optionally run any AI skill before speaking (summarize, translate, simplify). Adjustable speed (0.5x–2x).
-- **Voice Launcher** (`⌃` hold) - Hold the Control key, say a skill name, and it executes. That includes **Claude Code Skills**, so repo-aware workflows can start with your voice instead of a terminal command.
-
-<div align="center">
-  <img src="assets/examples/voice-dictate.gif" alt="Voice Dictate Demo" width="600" />
-  <br/><br/>
-  <img src="assets/examples/voice-instruct.gif" alt="Voice Instruct Demo" width="600" />
 </div>
 
 ### Run skills on files
@@ -199,16 +196,14 @@ Select files in Finder and run the same skill system on them. Summarize document
   <img src="assets/examples/file-ask.gif" alt="File Ask Demo" width="600" />
 </div>
 
-### Skills adapt to text, screen, and voice
+### Skills adapt to text and screen
 
-In Echoo, skills are reusable system prompts that work across different inputs and outputs. Use them to post-process dictation, add screen context when the answer depends on what you see, or clean up text before Read Aloud plays it back.
+In Echoo, skills are reusable system prompts that work across your text, your files, and what is on your screen. Add Screen Context when the answer depends on what you see, and choose where the result should appear.
 
 - **Custom system prompts** - Write any prompt, assign a shortcut.
-- **Text or voice input** - Create text-based or voice-triggered skills.
 - **Inline or popup** - Choose whether the response replaces text or appears in a popup.
+- **Suggestions** - Inline skills suggest three versions to pick from with `1`, `2` or `3`. On by default; turn it off per skill for a single result.
 - **Per-skill model** - In Free Mode / BYOK, assign a different provider and model to each skill. Managed AI handles model selection for you.
-- **Claude Code Skills** - This is the new workflow. Run Claude Code Skills by voice or shortcut, skip the CLI, and get the result back on screen. When needed, Echoo still uses the right folder in the background for repo-aware work.
-- **Real skill example** - Ask `/github-trending` for a daily AI-powered summary and Echoo brings back the top repositories, what they do, and why they matter in one compact result.
 - **Screen Context** - Toggle on to attach a screenshot with any skill. The AI can use your text and the visible context you choose to include. Uses macOS ScreenCaptureKit.
 - **Memory** - Optionally reuse earlier conversation context within a skill to help preserve terminology, names, and preferences. Off by default; available on Pro, Max, and Business. The AI provider retains this history until you reset it or it reaches its size limit. Each skill keeps its own context.
 - **Import & export** - Share skills as `.echoo` files or download from the [marketplace](https://www.echoo.ai/marketplace).
@@ -249,9 +244,9 @@ Each skill can use a different provider and model. Switch freely per workflow.
 
 ## Default Shortcuts
 
-Most default shortcuts use the **Option (⌥)** key. Voice Launcher uses **Control (⌃)**. Shortcuts are customizable in Settings.
+Default shortcuts use the **Option (⌥)** key. Shortcuts are customizable in Settings.
 
-| Shortcut | Skill / voice action |
+| Shortcut | Skill |
 |----------|---------|
 | `⌥R` | **Rewrite** - Proofread, fix grammar & polish (inline replace) |
 | `⌥E` | **To English** - Natural English, keeping your meaning and voice (inline replace) |
@@ -259,10 +254,8 @@ Most default shortcuts use the **Option (⌥)** key. Voice Launcher uses **Contr
 | `⌥T` | **Translate** - Translate to chosen language (popup) |
 | `⌥A` | **Ask** - Q&A about selected text (popup) |
 | `⌥P` | **Prompt Craft** - Optimize a prompt (popup) |
-| `⌥V` | **Dictate** - Voice to text (on-device) |
-| `⌥I` | **Voice Instruct** - Speak to edit text |
-| `⌥L` | **Read Aloud** - Text-to-speech with AI pre-processing |
-| `⌃` (hold) | **Voice Launcher** - Say a skill name to execute it |
+| `1` `2` `3` | **Suggestions** - Use that version while the fox is showing three |
+| `Esc` | **Suggestions** - Keep your text |
 
 Custom skills get their own shortcuts from a dedicated pool.
 
@@ -271,6 +264,12 @@ Custom skills get their own shortcuts from a dedicated pool.
 ---
 
 ## What's New
+
+### v2.1.0 - Three Suggestions, One Keystroke
+
+- **Suggestions** - Inline skills such as Rewrite and To English now suggest three versions of your text. Press `1`, `2` or `3` to replace your selection with one, or `Esc` to keep what you wrote.
+- **Built on your context** - Every version uses Your Background, plus Memory and Screen Context when enabled. The three differ in wording, structure, or length, and use one credit on managed plans.
+- **Per-skill switch** - Suggestions is on by default. Turn it off inside any inline skill to get a single result.
 
 ### v2.0.1 - Your Personal AI Writing Assistant
 
@@ -281,7 +280,6 @@ Custom skills get their own shortcuts from a dedicated pool.
 ### v1.3.5 - Memory
 
 - **Memory** - Enable it per skill on Pro, Max, or Business to reuse earlier conversation context. Keep terminology and preferences in context, and reset the history whenever you want a fresh start. Memory is off by default.
-- **Voice Launcher is off by default** - It now waits until you switch it on in Settings instead of claiming its shortcut on a fresh install.
 
 <p align="right">(<a href="#table-of-contents">back to top</a>)</p>
 
@@ -302,10 +300,10 @@ No. Managed AI handles provider setup. You can also use your own OpenAI, Anthrop
 It adapts the writing itself to the information available: your supplied background, the screenshot attached through Screen Context, and previous conversations within that skill when Memory is enabled. That can mean a tone suited to your audience, the correct project name from your screen, or consistent terminology from earlier exchanges. Custom skills let you shape what the assistant does with that context.
 
 **Does Echoo work offline?**
-Yes, for voice. Dictation runs entirely on-device using NVIDIA Parakeet v3, with zero cloud dependency. Text skills need a model - either a cloud provider or a local model via Ollama, LocalAI, or LiteLLM for a fully offline setup.
+Skills need a model. With a locally running model and endpoint, such as Ollama, LocalAI, or LiteLLM, text inference stays on your Mac. Sign-in, updates, and cloud providers still need internet.
 
 **What languages does Echoo support?**
-On-device dictation covers 25+ languages. Translate and rewrite skills support any language your chosen AI model handles, including translating inline into English while keeping your original tone and style.
+Translate and rewrite skills support any language your chosen AI model handles, including translating inline into English while keeping your original tone and style.
 
 <p align="right">(<a href="#table-of-contents">back to top</a>)</p>
 
@@ -321,7 +319,6 @@ Your text and enabled Screen Context go directly from your Mac to the AI provide
 
 - **Managed AI and cloud BYOK** - Your provider's data policies apply. Echoo does not receive your skill text.
 - **Optional Memory** - On Pro, Max, and Business, your AI provider retains conversation history for enabled skills until reset or its size limit.
-- **On-device dictation** - Speech recognition runs locally using Parakeet v3. Any subsequent cloud AI processing sends the resulting text to your provider.
 - **Local models** - Text inference stays on your Mac when both the model and endpoint run locally. A local gateway that forwards to a cloud provider still sends text to that provider.
 - **Your choice of context** - Enable Screen Context only when you want to include a screenshot with a skill.
 - **Your Background** - Saved on your Mac and shared with the AI provider when used to personalize a writing skill.
